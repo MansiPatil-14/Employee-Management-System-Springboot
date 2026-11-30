@@ -1,0 +1,46 @@
+
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Keep source folders named target
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS / Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Build files
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Sensitive configuration
+application-local.properties
+.env
+.env.*
+
+# Logs
+*.log
