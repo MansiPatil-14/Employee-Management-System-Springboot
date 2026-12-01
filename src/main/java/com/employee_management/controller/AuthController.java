@@ -1,6 +1,6 @@
 package com.employee_management.controller;
 
-
+import com.employee_management.dto.LoginRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,5 +29,14 @@ public class AuthController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
+    }
+    
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        ApiResponse response = authService.login(request);
+
+        return ResponseEntity.ok(response);
     }
 }
