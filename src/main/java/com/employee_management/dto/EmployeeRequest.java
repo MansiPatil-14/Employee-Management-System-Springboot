@@ -7,28 +7,35 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-
+import jakarta.validation.constraints.Size;
 public class EmployeeRequest {
 
-    @NotBlank(message = "Employee code is required")
-    private String employeeCode;
+	@Size(max = 10, message = "Employee code cannot exceed 10 characters")
+	@NotBlank(message = "Employee code is required")
+	private String employeeCode;
 
-    @NotBlank(message = "First name is required")
-    private String firstName;
+	@Size(max = 100, message = "First name cannot exceed 100 characters")
+	@NotBlank(message = "First name is required")
+	private String firstName;
 
-    @NotBlank(message = "Last name is required")
-    private String lastName;
+	@Size(max = 100, message = "Last name cannot exceed 100 characters")
+	@NotBlank(message = "Last name is required")
+	private String lastName;
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Enter a valid email")
-    private String email;
+	@Size(max = 150, message = "Email cannot exceed 150 characters")
+	@NotBlank(message = "Email is required")
+	@Email(message = "Enter a valid email")
+	private String email;
 
-    private String phone;
+	@Size(max = 20, message = "Phone cannot exceed 20 characters")
+	private String phone;
 
-    @NotBlank(message = "Department is required")
-    private String department;
+	@Size(max = 100, message = "Department cannot exceed 100 characters")
+	@NotBlank(message = "Department is required")
+	private String department;
 
-    private String jobTitle;
+	@Size(max = 100, message = "Job title cannot exceed 100 characters")
+	private String jobTitle;
 
     @NotNull(message = "Salary is required")
     @Positive(message = "Salary must be greater than zero")

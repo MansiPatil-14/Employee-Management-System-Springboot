@@ -11,7 +11,9 @@ import com.employee_management.exception.ResourceAlreadyExistsException;
 import com.employee_management.repository.EmployeeRepository;
 import com.employee_management.dto.EmployeeRequest;
 import com.employee_management.dto.EmployeeResponse;
-
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import com.employee_management.security.CustomUserDetails;
 @Service
 public class EmployeeService {
 
@@ -33,6 +35,13 @@ public class EmployeeService {
 
 		Employee employee = new Employee();
 
+		Authentication authentication =
+		        SecurityContextHolder.getContext().getAuthentication();
+
+		CustomUserDetails userDetails =
+		        (CustomUserDetails) authentication.getPrincipal();
+
+		employee.setCreatedBy(userDetails.getUser());
 		employee.setEmployeeCode(request.getEmployeeCode());
 		employee.setFirstName(request.getFirstName());
 		employee.setLastName(request.getLastName());

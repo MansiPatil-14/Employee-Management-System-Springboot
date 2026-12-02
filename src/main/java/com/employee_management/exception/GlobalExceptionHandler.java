@@ -1,32 +1,31 @@
 package com.employee_management.exception;
 
 import com.employee_management.dto.ApiResponse;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import com.employee_management.exception.InvalidCredentialsException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Handles duplicate email errors
+    // Handles duplicate resource errors
     @ExceptionHandler(ResourceAlreadyExistsException.class)
-    public ResponseEntity<String> handleResourceAlreadyExists(
+    public ResponseEntity<ApiResponse> handleResourceAlreadyExists(
             ResourceAlreadyExistsException ex) {
+
+        ApiResponse response = new ApiResponse(ex.getMessage());
 
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
-                .body(ex.getMessage());
+                .body(response);
     }
 
     // Handles validation errors
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> handleValidationErrors(
+    public ResponseEntity<ApiResponse> handleValidationErrors(
             MethodArgumentNotValidException ex) {
 
         String message = ex.getBindingResult()
@@ -34,10 +33,14 @@ public class GlobalExceptionHandler {
                 .get(0)
                 .getDefaultMessage();
 
+        ApiResponse response = new ApiResponse(message);
+
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(message);
+                .body(response);
     }
+
+    // Handles invalid login credentials
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ApiResponse> handleInvalidCredentials(
             InvalidCredentialsException ex) {
@@ -48,13 +51,16 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(response);
     }
-    
+
+    // Handles resource not found
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiResponse> handleResourceNotFound(
             ResourceNotFoundException ex) {
 
         ApiResponse response = new ApiResponse(ex.getMessage());
 
-        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(response);
     }
 }

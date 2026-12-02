@@ -4,45 +4,47 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 
 @Entity
 @Table(name = "employees")
 public class Employee {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    @Column(name = "employee_code", nullable = false, unique = true, length = 10)
-    private String employeeCode;
+	@Column(name = "employee_code", nullable = false, unique = true, length = 10)
+	private String employeeCode;
 
-    @Column(name = "first_name", nullable = false)
-    private String firstName;
+	@Column(name = "first_name", nullable = false)
+	private String firstName;
 
-    @Column(name = "last_name", nullable = false)
-    private String lastName;
+	@Column(name = "last_name", nullable = false)
+	private String lastName;
 
-    @Column(nullable = false, unique = true, length = 150)
-    private String email;
+	@Column(nullable = false, unique = true, length = 150)
+	private String email;
 
-    private String phone;
+	private String phone;
 
-    @Column(nullable = false)
-    private String department;
+	@Column(nullable = false)
+	private String department;
 
-    @Column(name = "job_title")
-    private String jobTitle;
+	@Column(name = "job_title")
+	private String jobTitle;
 
-    private BigDecimal salary;
+	private BigDecimal salary;
 
-    @Column(name = "hire_date")
-    private LocalDate hireDate;
+	@Column(name = "hire_date")
+	private LocalDate hireDate;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by")
-    private User createdBy;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "created_by")
+	private User createdBy;
 
-    public Long getId() {
+	public Long getId() {
 		return id;
 	}
 
@@ -145,11 +147,22 @@ public class Employee {
 	public void setUpdatedAt(LocalDateTime updatedAt) {
 		this.updatedAt = updatedAt;
 	}
+	@PrePersist
+	protected void onCreate() {
+		LocalDateTime now = LocalDateTime.now();
+		createdAt = now;
+		updatedAt = now;
+	}
 
-	@Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	@PreUpdate
+	protected void onUpdate() {
+		updatedAt = LocalDateTime.now();
+	}
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	@Column(name = "created_at")
+	private LocalDateTime createdAt;
+
+	@Column(name = "updated_at")
+	private LocalDateTime updatedAt;
 
 }
