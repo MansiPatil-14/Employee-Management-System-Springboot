@@ -23,6 +23,20 @@ function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.name.trim() === "") {
+      setError("Name is required.");
+      return;
+    }
+
+    if (formData.email.trim() === "") {
+      setError("Email is required.");
+      return;
+    }
+
+    if (formData.password.length < 8) {
+      setError("Password must be at least 8 characters long.");
+      return;
+    }
 
     setMessage("");
     setError("");
@@ -50,8 +64,8 @@ function Register() {
   };
 
   return (
-    <div className="register-container">
-
+   <div className="register-page">
+  <div className="register-container">
       <h2>Create Account</h2>
 
       <p>Register to access Employee Management System</p>
@@ -98,7 +112,8 @@ function Register() {
         Already have an account? <Link to="/login">Login here</Link>
       </p>
 
-    </div>
+     </div>
+</div>
   );
 }
 

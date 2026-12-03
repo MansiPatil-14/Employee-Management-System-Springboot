@@ -1,10 +1,10 @@
-
+import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import api from "../services/api";
-import { Link } from "react-router-dom";
 
 function Login() {
 
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: ""
@@ -38,6 +38,8 @@ function Login() {
 
       setMessage("Login successful!");
 
+      navigate("/employees");
+
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -45,45 +47,48 @@ function Login() {
       );
     }
   };
-
   return (
-    <div className="register-container">
+    <div className="login-page">
 
-      <h2>Welcome Back</h2>
+      <div className="register-container">
 
-      <p>Login to Employee Management System</p>
+        <h2>Welcome Back</h2>
 
-      {message && <p style={{ color: "green" }}>{message}</p>}
+        <p>Login to Employee Management System</p>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+        {message && <p style={{ color: "green" }}>{message}</p>}
 
-      <form onSubmit={handleSubmit}>
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter your email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+        <form onSubmit={handleSubmit}>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter your password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">Login</button>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
 
-      </form>
+          <button type="submit">Login</button>
 
-      <p>
-        Don't have an account? <Link to="/register">Register here</Link>
-      </p>
+        </form>
+
+        <p>
+          Don't have an account? <Link to="/register">Register here</Link>
+        </p>
+
+      </div>
     </div>
   );
 }

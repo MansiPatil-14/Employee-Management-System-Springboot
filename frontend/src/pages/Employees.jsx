@@ -1,9 +1,10 @@
-
 import React, { useEffect, useState } from "react";
 import api from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 function Employees() {
 
+  const navigate = useNavigate();
   const [employees, setEmployees] = useState([]);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -101,9 +102,57 @@ function Employees() {
     setError("");
     setSuccess("");
 
+    // Required field validation
+    if (!formData.employeeCode.trim()) {
+      setError("Employee code is required.");
+      return;
+    }
+
+    if (formData.employeeCode.trim().length > 10) {
+      setError("Employee code cannot exceed 10 characters.");
+      return;
+    }
+
+    if (!formData.firstName.trim()) {
+      setError("First name is required.");
+      return;
+    }
+
+    if (!formData.lastName.trim()) {
+      setError("Last name is required.");
+      return;
+    }
+
+    if (!formData.email.trim()) {
+      setError("Email is required.");
+      return;
+    }
+
+    if (!formData.department.trim()) {
+      setError("Department is required.");
+      return;
+    }
+
+    if (formData.phone.length > 20) {
+      setError("Phone number cannot exceed 20 characters.");
+      return;
+    }
+
+    if (!formData.salary || Number(formData.salary) <= 0) {
+      setError("Salary must be greater than zero.");
+      return;
+    }
+
     try {
       const payload = {
         ...formData,
+        employeeCode: formData.employeeCode.trim(),
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim(),
+        department: formData.department.trim(),
+        phone: formData.phone.trim(),
+        jobTitle: formData.jobTitle.trim(),
         salary: Number(formData.salary),
         hireDate: formData.hireDate || null
       };
@@ -139,40 +188,60 @@ function Employees() {
       );
     }
   };
-
+  const handleLogout = () => {
+    sessionStorage.removeItem("token");
+    navigate("/login");
+  };
   return (
     <div className="dashboard-container">
 
       <div className="dashboard-header">
+
         <div>
           <h2>Employee Management</h2>
           <p>Manage and organize your employees</p>
         </div>
 
-        <button
-          className="add-button"
-          onClick={() => {
-            setShowForm(!showForm);
-            setEditingId(null);
-            setError("");
-            setSuccess("");
+        <div className="dashboard-actions">
 
-            setFormData({
-              employeeCode: "",
-              firstName: "",
-              lastName: "",
-              email: "",
-              phone: "",
-              department: "",
-              jobTitle: "",
-              salary: "",
-              hireDate: ""
-            });
-          }}
-        >
-          {showForm ? "Close Form" : "+ Add Employee"}
-        </button>
+          <button
+            type="button"
+            className="add-button"
+            onClick={() => {
+              setShowForm(!showForm);
+              setEditingId(null);
+              setError("");
+              setSuccess("");
+
+              setFormData({
+                employeeCode: "",
+                firstName: "",
+                lastName: "",
+                email: "",
+                phone: "",
+                department: "",
+                jobTitle: "",
+                salary: "",
+                hireDate: ""
+              });
+            }}
+          >
+            {showForm ? "Close Form" : "+ Add Employee"}
+          </button>
+
+          <button
+            type="button"
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+
+        </div>
+
       </div>
+
+
 
       {success && <p className="success-message">{success}</p>}
       {error && <p className="error-message">{error}</p>}
